@@ -43,7 +43,7 @@ export default function JobDetail(){
     const [error, setError] = useState(null)
 
     useEffect(() => {
-        fetch(`http://localhost:1234/jobs/${id}`)
+        fetch(`https://devjobs-murex-rho.vercel.app/jobs/${id}`)
             .then(response =>{
                 if(!response.ok) throw new Error('Job Not Found')
                 return response.json()

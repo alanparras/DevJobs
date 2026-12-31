@@ -10,7 +10,8 @@ export function useFilterOptions() {
     useEffect(() => {
         async function fetchOptions(){
             try {
-                const response = await fetch(`http://localhost:1234/jobs`)
+                const response = await fetch(`https://devjobs-murex-rho.vercel.app/jobs`)
+                // const response = await fetch(`http://localhost:1234/jobs`)
                 const json = await response.json()
                 
                 const technologies = new Set()

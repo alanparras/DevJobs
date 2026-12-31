@@ -27,7 +27,8 @@ export function useJobsFetch({ filters, textToFilter, currentPage }){
 
                 const queryParams = params.toString()
 
-                const response = await fetch(`http://localhost:1234/jobs?${queryParams}`)
+                // const response = await fetch(`http://localhost:1234/jobs?${queryParams}`)
+                const response = await fetch(`https://devjobs-murex-rho.vercel.app/jobs?${queryParams}`)
                 if (!response.ok) throw new Error(`HTTP ${response.status}`)
                 const json = await response.json()
 

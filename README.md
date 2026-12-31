@@ -15,8 +15,6 @@ El frontend está construido con React 19 y Vite. La navegación usa React Route
 
 Actualmente las consultas del frontend están escritas con la URL `http://localhost:1234` en `src/hooks/useJobsFetch.jsx`, `src/hooks/useFilterOptions.jsx` y `src/pages/Detail.jsx`. Por eso, el código actual necesita una API local en ese puerto; la URL de Vercel no se configura automáticamente.
 
-Antes de usar la API desplegada desde el navegador, hay que configurar una URL base común para esas consultas y comprobar la política de acceso de Vercel. No incluyas secretos de bypass de Vercel en el frontend.
-
 ### Consultas y filtros
 
 La API devuelve las ofertas en `GET /jobs` y el detalle en `GET /jobs/:id`. La API admite filtros `text`, `title`, `level` y `technology`, además de paginación con `limit` y `offset`. El frontend también envía `type` para el filtro de ubicación, pero la API actual no implementa ese filtro.
