@@ -1,0 +1,28 @@
+.pagination{
+  display: flex;
+  justify-content: center;
+  margin-block: 2rem;
+  gap: 0.5rem;
+
+  a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    text-decoration: none;
+    color: var(--text-muted);
+    border-radius: .375rem;
+    transition: all 0.3s;
+
+    &:hover{
+      background-color: var(--primary);
+      color: var(--text-primary);
+    }
+  }
+  .isActive{
+      background-color: var(--primary-light);
+      color: var(--text-primary); 
+      pointer-events: none;
+  }
+}
