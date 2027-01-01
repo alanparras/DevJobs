@@ -17,7 +17,7 @@ export const useFavoritesStore = create((set, get) => ({
 
     removeFavorite: (jobId) => {
         set((state) => ({
-            favorites: state.favorites.filter((id) => id ==! jobId)
+            favorites: state.favorites.filter((id) => id !== jobId)
         }))
     },
 
