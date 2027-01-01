@@ -42,7 +42,7 @@ export function SectionForm({ filters, initialText, onSearch, onTextFilter, hasA
             </div>
             <form ref={formRef} onSubmit={handleSubmit} role="search" id="search-form">
                 <div className="search-bar">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="icon icon-tabler icons-tabler-outline icon-tabler-search"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="icon icon-tabler icons-tabler-outline icon-tabler-search"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 10a7 7 0 1 0 14 0a7 7 0 0 0 -14 0" /><path d="M21 21l-6 -6" /></svg>
                     <input 
                         type="text" 
                         name="searchText" 
@@ -54,50 +54,49 @@ export function SectionForm({ filters, initialText, onSearch, onTextFilter, hasA
                 </div>
                 
                 <div className="search-filters">
-                    <select
-                        className="filter-select" 
-                        id="filter-technology"
-                        name="technology" 
-                        value={filters.technology}
-                        onChange={handleFiltersChange}
-                    >
-                        <option value="">Tecnología</option
-                    >
-                        {technologies.map(tech => (
-                            <option key={tech} value={tech}>{tech}</option>
-                        ))}
-                    </select>
-                    <select 
-                        className="filter-select" 
-                        name="location" 
-                        id="filter-location" 
-                        value={filters.location}
-                        onChange={handleFiltersChange}
-                    >
-                        <option value="">Ubicación</option>
-                        {locations.map(({ value, label }) => (
-                            <option key={value} value={value}>{label}</option>
-                        ))}
-                    </select>
-                    <select 
-                        className="filter-select" 
-                        name="expLevel" 
-                        id="filter-experience-level"
-                        value={selectedLevel}
-                        onChange={handleFiltersChange}
-                    >
-                        <option value="">Nivel de experiencia</option>
-                        {uniqueLevels.map(level => (
-                            <option key={level} value={level}>{LEVEL_LABELS[level] ?? level}</option>
-                        ))}
-                    </select>
-                    <button 
-                        type="button" 
-                        className={buttonClearFiltersClasses} 
-                        onClick={handleClearFilters}
-                    >
-                        Limpiar filtros
-                    </button>
+                        <select
+                            className="filter-select" 
+                            id="filter-technology"
+                            name="technology" 
+                            value={filters.technology}
+                            onChange={handleFiltersChange}
+                        >
+                            <option value="">Tecnología</option>
+                            {technologies.map(tech => (
+                                <option key={tech} value={tech}>{tech}</option>
+                            ))}
+                        </select>
+                        <select 
+                            className="filter-select" 
+                            name="location" 
+                            id="filter-location" 
+                            value={filters.location}
+                            onChange={handleFiltersChange}
+                        >
+                            <option value="">Ubicación</option>
+                            {locations.map(({ value, label }) => (
+                                <option key={value} value={value}>{label}</option>
+                            ))}
+                        </select>
+                        <select 
+                            className="filter-select" 
+                            name="expLevel" 
+                            id="filter-experience-level"
+                            value={selectedLevel}
+                            onChange={handleFiltersChange}
+                        >
+                            <option value="">Nivel de experiencia</option>
+                            {uniqueLevels.map(level => (
+                                <option key={level} value={level}>{LEVEL_LABELS[level] ?? level}</option>
+                            ))}
+                        </select>
+                        <button 
+                            type="button" 
+                            className={buttonClearFiltersClasses} 
+                            onClick={handleClearFilters}
+                        >
+                            Limpiar filtros
+                        </button>
                 </div>
             </form>
             <span id="selected-value"></span>
