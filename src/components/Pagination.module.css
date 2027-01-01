@@ -12,17 +12,25 @@
     height: 2.5rem;
     text-decoration: none;
     color: var(--text-muted);
-    border-radius: .375rem;
-    transition: all 0.3s;
+    border: 1px solid transparent;
+    border-radius: .65rem;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
 
     &:hover{
-      background-color: var(--primary);
+      border-color: rgba(117, 199, 255, 0.2);
+      background-color: rgba(117, 199, 255, 0.1);
       color: var(--text-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #75c7ff;
+      outline-offset: 2px;
     }
   }
   .isActive{
-      background-color: var(--primary-light);
-      color: var(--text-primary); 
+      border-color: rgba(117, 199, 255, 0.34);
+      background: linear-gradient(135deg, #1689d3, #1266b5);
+      color: #fff;
       pointer-events: none;
   }
 }

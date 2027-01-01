@@ -31,10 +31,15 @@ export function JobCard({ job }){
 function JobCardFavoriteButton({ jobId }){
     const { toggleFavorite, isFavorite } = useFavoritesStore()
     const { isLoggedIn } = useAuthStore() 
+    const favorite = isFavorite(jobId)
 
     return(
-        <button disabled={!isLoggedIn} className="button-primary" onClick={() => toggleFavorite(jobId)} >
-            {isFavorite(jobId) ? '♥' : '♡'}
+        <button
+            disabled={!isLoggedIn}
+            className={`button-primary button-favorite${favorite ? ' is-favorite' : ''}`}
+            onClick={() => toggleFavorite(jobId)}
+        >
+            {favorite ? '♥' : '♡'}
         </button>
     )
 }

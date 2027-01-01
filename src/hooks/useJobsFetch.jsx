@@ -19,7 +19,8 @@ export function useJobsFetch({ filters, textToFilter, currentPage }){
                 if(textToFilter) params.append('text', textToFilter)
                 if(filters.technology) params.append('technology', filters.technology)
                 if(filters.location) params.append('type', filters.location)
-                if(filters.expLevel) params.append('level', filters.expLevel)
+                const level = filters.expLevel === 'mid-level' ? 'mid' : filters.expLevel
+                if(level) params.append('level', level)
                 
                 const offset = (currentPage - 1) * RESULTS_PER_PAGE
                 params.append('limit', RESULTS_PER_PAGE)

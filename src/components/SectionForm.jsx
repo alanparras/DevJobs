@@ -4,7 +4,8 @@ import { useFilterOptions } from "../hooks/useFilterOptions"
 
 const LEVEL_LABELS = {
     junior: 'Junior',
-    'mid-level': 'Semi Senior',
+    mid: 'Semi senior',
+    'mid-level': 'Semi senior',
     senior: 'Senior'
 }
 
@@ -29,6 +30,8 @@ export function SectionForm({ filters, initialText, onSearch, onTextFilter, hasA
     const buttonClearFiltersClasses = hasActiveFilters 
         ? 'button-clear-filters is-active' 
         : 'button-clear-filters'
+    const uniqueLevels = [...new Set(levels.map(level => level === 'mid-level' ? 'mid' : level))]
+    const selectedLevel = filters.expLevel === 'mid-level' ? 'mid' : filters.expLevel
 
 
     return(
@@ -63,11 +66,6 @@ export function SectionForm({ filters, initialText, onSearch, onTextFilter, hasA
                         {technologies.map(tech => (
                             <option key={tech} value={tech}>{tech}</option>
                         ))}
-                        {/* <option value="javascript">JavaScript</option>
-                        <option value="python">Python</option>
-                        <option value="java">Java</option>
-                        <option value="react">React</option>
-                        <option value="nodejs">Node.js</option> */}
                     </select>
                     <select 
                         className="filter-select" 
@@ -80,26 +78,18 @@ export function SectionForm({ filters, initialText, onSearch, onTextFilter, hasA
                         {locations.map(({ value, label }) => (
                             <option key={value} value={value}>{label}</option>
                         ))}
-                        {/* <option value="remoto">Remoto</option>
-                        <option value="cdmx">Ciudad de México</option>
-                        <option value="guadalajara">Guadalajara</option>
-                        <option value="monterrey">Monterrey</option>
-                        <option value="barcelona">Barcelona</option> */}
                     </select>
                     <select 
                         className="filter-select" 
                         name="expLevel" 
                         id="filter-experience-level"
-                        value={filters.expLevel}
+                        value={selectedLevel}
                         onChange={handleFiltersChange}
                     >
                         <option value="">Nivel de experiencia</option>
-                        {levels.map(level => (
+                        {uniqueLevels.map(level => (
                             <option key={level} value={level}>{LEVEL_LABELS[level] ?? level}</option>
                         ))}
-                        {/* <option value="junior">Junior</option>
-                        <option value="mid-level">Semi Senior</option>
-                        <option value="senior">Senior</option> */}
                     </select>
                     <button 
                         type="button" 

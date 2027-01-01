@@ -47,8 +47,8 @@ const HeaderLoginButton = () =>{
     }
 
     return isLoggedIn
-        ? <button onClick={handleLogout} className="button-secondary">Cerrar Sesion</button>
-        : <button onClick={login} className="button-secondary button-login">Iniciar Sesión</button>
+        ? <button onClick={handleLogout} className="button-secondary button-header-action">Cerrar Sesion</button>
+        : <button onClick={login} className="button-secondary button-header-action">Iniciar Sesión</button>
 }
 
 const HeaderUserButton = () =>{

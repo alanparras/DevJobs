@@ -273,6 +273,151 @@
   line-height: 1.65;
 }
 
+.howItWorks {
+  display: block;
+  width: 100%;
+  max-width: none !important;
+  padding: 4.5rem max(1.5rem, calc((100% - 1120px) / 2)) !important;
+  border-top: 1px solid rgba(183, 210, 233, 0.09);
+  background:
+    radial-gradient(ellipse at 82% 50%, rgba(23, 100, 151, 0.2), transparent 52%),
+    linear-gradient(110deg, #0b1f32, #0a1a2a 64%, #0c253a);
+}
+
+.howInner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 4rem;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.howIntro {
+  max-width: 390px;
+}
+
+.isVisible .howIntro {
+  animation: howItWorksEnter 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.howIntro h3 {
+  margin: 0.9rem 0 0.75rem;
+  color: #f3f8fc;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.howIntro p {
+  color: #9aafc1;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  min-width: 0;
+  padding: 0 1rem;
+  transition: transform 180ms ease;
+}
+
+.isVisible .step {
+  animation: howItWorksEnter 550ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.isVisible .step:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.isVisible .step:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+.step:hover {
+  transform: translateY(-3px);
+}
+
+.step:first-child {
+  padding-left: 0;
+}
+
+.step:not(:last-child)::after {
+  position: absolute;
+  top: 1.25rem;
+  right: -0.5rem;
+  left: 3.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(117, 199, 255, 0.45), rgba(117, 199, 255, 0.12));
+  content: "";
+}
+
+.isVisible .step:not(:last-child)::after {
+  animation: timelineReveal 600ms ease-out 450ms both;
+}
+
+.isVisible .step:nth-child(2)::after {
+  animation-delay: 650ms;
+}
+
+.stepIndex {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid rgba(117, 199, 255, 0.42);
+  border-radius: 50%;
+  background: #0c253a;
+  color: #8dd2ff;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  transition: color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.step:hover .stepIndex {
+  border-color: rgba(141, 210, 255, 0.8);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(80, 175, 235, 0.2);
+}
+
+.step h4 {
+  margin: 1.1rem 0 0.5rem;
+  color: #edf6fc;
+  font-size: 1rem;
+}
+
+.step p {
+  color: #9aafc1;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.stepsButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.7rem;
+  background: linear-gradient(135deg, #1689d3, #1266b5);
+  font-weight: 700;
+}
+
+.stepsButton:hover {
+  background: linear-gradient(135deg, #25a0eb, #1878cb);
+  outline: none;
+}
+
 @media (max-width: 760px) {
   .hero {
     min-height: 560px;
@@ -297,8 +442,91 @@
     grid-template-columns: 1fr;
   }
 
+  .howInner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .howIntro {
+    max-width: 520px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .step,
+  .step:first-child {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    padding: 0;
+  }
+
+  .stepIndex {
+    grid-row: 1 / span 2;
+  }
+
+  .step h4 {
+    margin: 0 0 0.4rem;
+  }
+
+  .step p {
+    grid-column: 2;
+  }
+
+  .step:not(:last-child)::after {
+    top: 2.75rem;
+    right: auto;
+    bottom: -1.5rem;
+    left: 1.2rem;
+    width: 1px;
+    height: auto;
+  }
+
+  .isVisible .step:not(:last-child)::after {
+    animation-name: timelineRevealVertical;
+  }
+
   .features {
     padding-block: 3.5rem !important;
+  }
+
+  .howItWorks {
+    padding-block: 3.5rem !important;
+  }
+}
+
+@keyframes howItWorksEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes timelineReveal {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes timelineRevealVertical {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
   }
 }
 
@@ -330,11 +558,23 @@
 
 @media (prefers-reduced-motion: reduce) {
   .featureCard,
-  .browseLink {
+  .browseLink,
+  .step,
+  .stepIndex {
     transition: none;
   }
 
   .featureCard:hover {
     transform: none;
+  }
+
+  .step:hover {
+    transform: none;
+  }
+
+  .isVisible .howIntro,
+  .isVisible .step,
+  .isVisible .step:not(:last-child)::after {
+    animation: none;
   }
 }

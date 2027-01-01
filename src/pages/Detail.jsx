@@ -23,13 +23,14 @@ function DetailApplyButton() {
 function DetailFavoriteButton({ jobId }) {
     const { toggleFavorite, isFavorite } = useFavoritesStore()
     const { isLoggedIn } = useAuthStore()
+    const favorite = isFavorite(jobId)
 
     return(
         <button 
             disabled={!isLoggedIn}
-            className="button-primary" 
+            className={`button-primary button-favorite${favorite ? ' is-favorite' : ''}`}
             onClick={() => toggleFavorite(jobId)} > 
-            {isFavorite(jobId) ? '♥' : '♡'}
+            {favorite ? '♥' : '♡'}
         </button>
     )
 }

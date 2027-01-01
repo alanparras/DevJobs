@@ -4,23 +4,26 @@
   align-items: center;
   justify-content: center;
   padding: 2rem 1rem;
+  background: radial-gradient(ellipse at 50% 40%, rgba(22, 137, 211, 0.12), transparent 48%);
 }
 
 .card {
-  background: rgba(25, 25, 35, 0.8);
-  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(20, 42, 62, 0.96), rgba(11, 27, 43, 0.96));
+  border: 1px solid rgba(183, 210, 233, 0.12);
+  border-radius: 1.25rem;
   padding: 2.5rem;
   width: 100%;
   max-width: 450px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
 }
 
 .title {
   font-size: 2rem;
-  font-weight: bold;
+  font-weight: 750;
   color: var(--text-primary);
   margin-bottom: 0.5rem;
   text-align: center;
+  letter-spacing: -0.035em;
 }
 
 .subtitle {
@@ -48,19 +51,20 @@
 }
 
 .input {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 0.5rem;
+  background: rgba(5, 20, 34, 0.55);
+  border: 1px solid rgba(183, 210, 233, 0.14);
+  border-radius: 0.7rem;
   padding: 0.75rem 1rem;
   color: var(--text-primary);
   font-size: 1rem;
-  transition: all 0.2s;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
 }
 
-.input:focus {
+.input:focus-visible {
   outline: none;
-  border-color: #09f;
-  background: rgba(255, 255, 255, 0.08);
+  border-color: #75c7ff;
+  background: rgba(5, 20, 34, 0.8);
+  box-shadow: 0 0 0 3px rgba(117, 199, 255, 0.14);
 }
 
 .input::placeholder {
@@ -68,20 +72,28 @@
 }
 
 .submitButton {
-  background: #09f;
+  background: linear-gradient(135deg, #1689d3, #1266b5);
   color: white;
   border: none;
-  font-weight: 600;
+  font-weight: 700;
   padding: 0.875rem;
-  border-radius: 0.5rem;
+  border-radius: 0.7rem;
   font-size: 1rem;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
   margin-top: 0.5rem;
+  box-shadow: 0 8px 22px rgba(18, 102, 181, 0.24);
 }
 
 .submitButton:hover {
-  background: #0088e6;
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #25a0eb, #1878cb);
+  box-shadow: 0 11px 26px rgba(18, 102, 181, 0.34);
+}
+
+.submitButton:focus-visible {
+  outline: 2px solid #a9ddff;
+  outline-offset: 3px;
 }
 
 .footer {
@@ -92,11 +104,12 @@
 }
 
 .link {
-  color: #09f;
+  color: #75c7ff;
   text-decoration: none;
   font-weight: 500;
+  transition: color 0.2s;
 }
 
 .link:hover {
-  text-decoration: underline;
+  color: #b7e4ff;
 }

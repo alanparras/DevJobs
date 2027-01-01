@@ -1,14 +1,15 @@
 .container {
-  background: rgba(25, 25, 35, 0.8);
-  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(20, 42, 62, 0.96), rgba(11, 27, 43, 0.96));
+  border: 1px solid rgba(183, 210, 233, 0.12);
+  border-radius: 1.25rem;
   padding: 2rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
 }
 
 .header {
   text-align: center;
   padding-bottom: 2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(183, 210, 233, 0.12);
   margin-bottom: 2rem;
 }
 
@@ -16,12 +17,13 @@
   width: 120px;
   height: 120px;
   margin: 0 auto 1rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #1689d3, #1266b5);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
+  box-shadow: 0 12px 30px rgba(18, 102, 181, 0.3);
 }
 
 .avatar svg {
@@ -62,6 +64,10 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid rgba(183, 210, 233, 0.09);
+  border-radius: 0.8rem;
+  background: rgba(5, 20, 34, 0.34);
 }
 
 .infoLabel {
@@ -78,7 +84,7 @@
 .experienceItem {
   margin-bottom: 1.5rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(183, 210, 233, 0.12);
 }
 
 .experienceItem:last-child {
@@ -111,11 +117,11 @@
 }
 
 .skill {
-  background: rgba(9, 159, 255, 0.1);
-  border: 1px solid rgba(9, 159, 255, 0.3);
-  color: #09f;
-  padding: 0.5rem 1rem;
-  border-radius: 2rem;
+  background: rgba(22, 137, 211, 0.12);
+  border: 1px solid rgba(117, 199, 255, 0.22);
+  color: #a9d9fb;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.65rem;
   font-size: 0.875rem;
   font-weight: 500;
 }
@@ -125,42 +131,45 @@
   gap: 1rem;
   margin-top: 2rem;
   padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(183, 210, 233, 0.12);
 }
 
 .editButton {
   flex: 1;
-  background: #09f;
+  background: linear-gradient(135deg, #1689d3, #1266b5);
   color: white;
   border: none;
   font-weight: 600;
   padding: 0.875rem;
-  border-radius: 0.5rem;
+  border-radius: 0.7rem;
   font-size: 1rem;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  box-shadow: 0 8px 22px rgba(18, 102, 181, 0.22);
 }
 
 .editButton:hover {
-  background: #0088e6;
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #25a0eb, #1878cb);
+  box-shadow: 0 11px 26px rgba(18, 102, 181, 0.32);
 }
 
 .logoutButton {
   flex: 1;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(5, 20, 34, 0.5);
   color: var(--text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(183, 210, 233, 0.16);
   font-weight: 600;
   padding: 0.875rem;
-  border-radius: 0.5rem;
+  border-radius: 0.7rem;
   font-size: 1rem;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background 0.2s, border-color 0.2s;
 }
 
 .logoutButton:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(117, 199, 255, 0.08);
+  border-color: rgba(117, 199, 255, 0.32);
 }
 
 @media (max-width: 640px) {
