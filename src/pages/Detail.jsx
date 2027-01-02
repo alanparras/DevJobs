@@ -8,18 +8,21 @@ import { JobInfoSection } from "../components/JobInfoSection.jsx"
 import styles from "./Details.module.css"
 
 function DetailApplyButton() {
-    const { isLoggedIn } = useAuthStore()
+    const [isApplied, setIsApplied] = useState(false)
+    const { isLoggedIn } = useAuthStore() 
+
+    const handleApplyClick = () =>{
+        setIsApplied(true)
+    }
+
+    const buttonClasses = isApplied ? 'button-apply-job button-primary is-applied' : 'button-apply-job button-primary'
+    const buttonText = isApplied ? 'Aplicado' : 'Aplicar'
 
     return(
-        <button 
-            disabled={!isLoggedIn} 
-            className="button-primary button-apply-job" 
-            id="boton-importante"
-        >
-            Aplicar Ahora
-        </button>
+        <button disabled={!isLoggedIn} className={buttonClasses} id="boton-importante" onClick={handleApplyClick}>{buttonText}</button>
     )
 }
+
 function DetailFavoriteButton({ jobId }) {
     const { toggleFavorite, isFavorite } = useFavoritesStore()
     const { isLoggedIn } = useAuthStore()

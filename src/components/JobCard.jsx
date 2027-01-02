@@ -22,7 +22,7 @@ export function JobCard({ job }){
             </div>
             <div className="div-button-jobcard">
                 <JobCardFavoriteButton jobId={job.id}/>
-                <JobCardApplyButton jobId={job.id}/>
+                {/* <JobCardApplyButton jobId={job.id}/> */}
             </div>
         </article>
     )
